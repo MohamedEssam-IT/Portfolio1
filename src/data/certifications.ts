@@ -52,7 +52,7 @@ export const certifications: Certification[] = [
   },
     {
     code: 'CCNP',
-    title: 'Cisco Certified Network Associate',
+    title: 'Cisco Certified Network Professional',
     issuer: 'Cisco',
     icon: SiCisco,
     blurb: 'Advanced skills in enterprise networking, routing and switching, network security, automation, and infrastructure design.',
