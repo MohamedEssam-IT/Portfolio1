@@ -60,6 +60,8 @@ export const certifications: Certification[] = [
     title: 'Cisco Certified Network Associate',
     issuer: 'Cisco',
     icon: SiCisco,
+    status: 'Earned',
+    year: '2026',
     blurb: 'Fundamentals of networking: IP connectivity, services, security, automation, and programmability.',
   },
 ];
