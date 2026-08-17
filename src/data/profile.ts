@@ -11,7 +11,7 @@ export const profile = {
   email: 'muhaameed.essaam@gmail.com',
   phone: '+966 53 518 0185',
 
-  cvUrl: 'https://1drv.ms/b/c/4e7198a528d9cb8e/IQAFt4Pfr2qGRI5_3jrgUBgYAQNTX_wnMDdevbxy6N1TiBw?e=XYativ',
+  cvUrl: 'https://1drv.ms/b/c/4e7198a528d9cb8e/IQAFt4Pfr2qGRI5_3jrgUBgYAQNTX_wnMDdevbxy6N1TiBw?e=KUEMAG',
   roles: ['Windows Server', 'Azure', 'Microsoft 365', 'Active Directory', 'Networking'],
   social: {
     linkedin: 'https://www.linkedin.com/in/mohammed-essaam/',
