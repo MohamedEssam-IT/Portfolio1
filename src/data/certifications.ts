@@ -71,4 +71,11 @@ export const certifications: Certification[] = [
     icon: FaMicrosoft,
     blurb: 'Deploying, configuring, protecting, and managing devices and client applications with Intune.',
   },
+   {
+    code: 'AZ-700',
+    title: 'Microsoft 365 Endpoint Administrator',
+    issuer: 'Microsoft',
+    icon: FaMicrosoft,
+    blurb: 'Designing and Implementing Microsoft Azure Networking Solutions.',
+  },
 ];
