@@ -11,9 +11,7 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-8 md:flex-row md:items-start">
           <div className="max-w-sm text-center md:text-left">
             <a href="#home" className="inline-flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-azure-500 to-azure-400 font-display text-sm font-bold text-white shadow-glow">
-                ME
-              </span>
+
               <span className="font-display text-base font-semibold">
                 Mohamed<span className="text-azure-400">.</span>Essam
               </span>
