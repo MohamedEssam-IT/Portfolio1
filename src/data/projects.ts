@@ -68,23 +68,23 @@ New-AzPolicyAssignment @params`,
   },
   {
     slug: 'windows-server-2025',
-    title: 'Windows Server 2025  Environment',
+    title: 'Windows Server 2025 Environment',
     icon: FaWindows,
-    tagline: 'Nested Hyper-V simulating a multi-tier enterprise domain with AD, DHCP, and Group Policy.',
+    tagline: 'Multi-tier enterprise Windows Server 2025 domain with AD, DHCP, and Group Policy.',
     category: 'Infrastructure',
     overview:
-      'A fully isolated Windows Server 2025  built on a Hyper-V host with nested virtualization: a DC running AD DS and DNS/DHCP, a member server for file & IIS roles, and a Windows 11 client — all wired through an internal virtual switch. The  is used to validate GPO designs, new roles, and PowerShell automation before promoting changes to production.',
+      'A segmented Windows Server 2025 environment built on Hyper-V: a Domain Controller running AD DS and DNS/DHCP, a member server for file & IIS roles, and Windows 11 endpoints — all wired through dedicated virtual switches. Used to validate GPO designs, new server roles, and PowerShell automation before rolling out changes across production.',
     problem:
-      'Needed a safe, reproducible environment to test Windows Server 2025 features, Active Directory changes, and GPO rollouts without risking production domains or relying on fragile disposable VMs.',
+      'Needed a safe, reproducible staging environment to validate Windows Server 2025 features, Active Directory changes, and GPO rollouts without risking production domain downtime.',
     solution:
-      'Stood up a dedicated Hyper-V host with an internal virtual switch (no external path), deployed a DC with AD DS + DNS + DHCP, a member server for file/IIS roles, and a Windows 11 client. Used PowerShell to provision checkpoints before each change, and a base VHDX with an answer file for fast, identical rebuilds.',
+      'Deployed a dedicated Hyper-V environment with isolated virtual switches, a Domain Controller with AD DS + DNS + DHCP, a member server for file/IIS roles, and Windows 11 clients. Used PowerShell to provision checkpoints before each change, along with a base VHDX and answer file for fast, consistent deployments.',
     architecture: [
-      'Hyper-V host with nested virtualization enabled on the lab vSwitch.',
-      'Internal-only virtual switch (no internet) to isolate the lab domain.',
+      'Hyper-V host with nested virtualization enabled on a dedicated vSwitch.',
+      'Isolated internal virtual switch to segment staging and domain traffic.',
       'DC: AD DS, DNS, DHCP, FSMO roles, configured OU/GPO baseline.',
-      'Member server: File Services, IIS, used for role & GPO testing.',
-      'Windows 11 client joined to the lab domain for end-user policy validation.',
-      'Checkpoints before every change; base VHDX + answer file for rebuilds.',
+      'Member server: File Services, IIS, used for role & GPO validation.',
+      'Windows 11 endpoints joined to the domain for end-user policy verification.',
+      'Checkpoints before every change; base VHDX + answer file for rapid provisioning.',
     ],
     technologies: ['Windows Server 2025', 'Hyper-V', 'Active Directory', 'DNS', 'DHCP', 'Group Policy', 'PowerShell'],
     commands: [
@@ -95,12 +95,12 @@ New-AzPolicyAssignment @params`,
           + `-NoGlobalCatalog:$false `
           + `-CreateDnsDelegation:$false `
           + `-CriticalReplicationOnly:$false `
-          + `-DomainName "lab.mohamedessam.local" `
+          + `-DomainName "corp.mohamedessam.local" `
           + `-SiteName "Default-First-Site-Name" `
           + `-Force:$true`,
       },
       {
-        label: 'Snapshot the lab before a risky change',
+        label: 'Snapshot the environment before a major change',
         code: `Get-VM -Name DC01, MEM01, WIN11 | `
           + `Checkpoint-VM -SnapshotName "Pre-GPO-Rollout-$(Get-Date -f yyyyMMdd)"`,
       },
@@ -110,10 +110,10 @@ New-AzPolicyAssignment @params`,
     slug: 'active-directory',
     title: 'Active Directory Domain Design',
     icon: FaServer,
-    tagline: 'Multi-domain forest with delegated OUs, fine-grained password policies, and Tier-0 admin model.',
+    tagline: 'Enterprise forest with delegated OUs, fine-grained password policies, and Tier-0 admin model.',
     category: 'Identity',
     overview:
-      'A reference Active Directory design built to model a tiered-administration model: a single forest root with delegated OUs per business unit, fine-grained password policies, and a Tier-0 / Tier-1 / Tier-2 admin separation following least privilege. Includes AGPM-style GPO change control and LAPS for local admin password rotation.',
+      'An enterprise Active Directory architecture implementing a tiered-administration model: a single forest root with delegated OUs per business unit, fine-grained password policies, and Tier-0 / Tier-1 / Tier-2 admin separation following least privilege. Includes GPO change control and LAPS for local admin password rotation.',
     problem:
       'A flat AD with over-privileged Domain Admins and no delegation. Everyone was a Domain Admin, local admin passwords were shared, and GPO changes went straight to production with no review.',
     solution:
@@ -132,11 +132,11 @@ New-AzPolicyAssignment @params`,
         label: 'Delegate OU administration to a role group',
         code: `# Grant Helpdesk reset-password rights scoped to an OU
 $sid = (Get-ADGroup "Helpdesk-PasswordReset").SID.SID
-$acl = Get-Acl "AD:OU=Users,OU=Sales,DC=lab,DC=mohamedessam,DC=local"
+$acl = Get-Acl "AD:OU=Users,OU=Sales,DC=corp,DC=mohamedessam,DC=local"
 $acl.AddAccessRule((New-Object System.DirectoryServices.ActiveDirectoryAccessRule(
   $sid, 'ExtendedRight', 'Allow',
   [GUID]"00299570-246d-11d0-a768-00aa006e0529"))) # User-Force-Change-Password
-Set-Acl "AD:OU=Users,OU=Sales,DC=lab,DC=mohamedessam,DC=local" $acl`,
+Set-Acl "AD:OU=Users,OU=Sales,DC=corp,DC=mohamedessam,DC=local" $acl`,
       },
       {
         label: 'Set a fine-grained password policy for admins',
@@ -245,13 +245,13 @@ New-AzStorageSyncCloudEndpoint -ResourceGroupName 'rg-sync' `
     tagline: 'Failover cluster with live migration, converged virtual switches, and shared iSCSI storage.',
     category: 'Virtualization',
     overview:
-      'A Hyper-V failover cluster lab built on two nodes with shared iSCSI storage, converged virtual switches, and live migration. Validates cluster quorum, VM placement, and live migration workflows before applying the same pattern to production.',
+      'A Hyper-V failover cluster deployment built on two nodes with shared iSCSI storage, converged virtual switches, and live migration. Ensures high availability for cluster quorum, VM placement, and zero-downtime live migration workflows in production.',
     problem:
-      'Needed to validate Hyper-V clustering, storage, and live migration behavior in a safe lab before promoting the architecture to production — and to train on troubleshooting failover scenarios.',
+      'Single-host virtualization created a single point of failure during hardware maintenance and lacked automated failover for critical business workloads.',
     solution:
-      'Built a two-node cluster with a witness, shared iSCSI LUNs as Cluster Shared Volumes, converged virtual switches for management and VM traffic, and validated live migration, quick migration, and VM placement. Documented the runbook for node maintenance and failure scenarios.',
+      'Built a two-node cluster with a witness, shared iSCSI LUNs as Cluster Shared Volumes, converged virtual switches for management and VM traffic, and configured live migration, quick migration, and VM placement. Documented the runbook for node maintenance and failure scenarios.',
     architecture: [
-      'Two Hyper-V nodes joined to an AD domain (lab domain).',
+      'Two Hyper-V nodes joined to the Active Directory domain.',
       'Failover cluster with file-share witness for quorum.',
       'Shared iSCSI storage presented as Cluster Shared Volumes (CSV).',
       'Converged virtual switch with SET and separate vNICs for mgmt/cluster/LM.',
@@ -263,9 +263,9 @@ New-AzStorageSyncCloudEndpoint -ResourceGroupName 'rg-sync' `
       {
         label: 'Create the failover cluster',
         code: `Test-Cluster -Node 'HV-NODE01','HV-NODE02'
-New-Cluster -Name 'CL-HV-LAB' -Node 'HV-NODE01','HV-NODE02' `
+New-Cluster -Name 'CL-HV-PROD' -Node 'HV-NODE01','HV-NODE02' `
           + `-StaticAddress '10.10.10.50' -NoStorage
-Set-ClusterQuorum -NodeAndFileShareMajority '\\\\DC01\\Quorum\\CL-HV-LAB'`,
+Set-ClusterQuorum -NodeAndFileShareMajority '\\\\DC01\\Quorum\\CL-HV-PROD'`,
       },
       {
         label: 'Live migrate a VM to the other node',
@@ -275,13 +275,13 @@ Set-ClusterQuorum -NodeAndFileShareMajority '\\\\DC01\\Quorum\\CL-HV-LAB'`,
     ],
   },
   {
-    slug: 'dns-dhcp-lab',
-    title: 'DNS & DHCP Infrastructure Lab',
+    slug: 'dns-dhcp-infrastructure',
+    title: 'DNS & DHCP Infrastructure',
     icon: FaNetworkWired,
     tagline: 'Robust name resolution and IP addressing with split-horizon DNS, DHCP failover, and reservations.',
     category: 'Networking',
     overview:
-      'A DNS/DHCP infrastructure design lab implementing split-horizon DNS for internal vs external resolution, DHCP failover for high availability, and a disciplined reservation/scoping model. Includes aging/scavenging and DHCP policies for VLAN-based assignment.',
+      'An enterprise DNS/DHCP infrastructure implementation featuring split-horizon DNS for internal vs external resolution, DHCP failover for high availability, and a disciplined reservation/scoping model. Includes aging/scavenging and DHCP policies for VLAN-based assignment.',
     problem:
       'Persistent name-resolution failures, IP conflicts, and an unreliable DHCP service with no redundancy. Internal clients could not resolve services that had the same name as public records.',
     solution:
@@ -339,8 +339,8 @@ Set-DnsServerResourceRecordAging -ZoneName 'corp.mohamedessam.local' `
     commands: [
       {
         label: 'PowerCLI: vMotion a VM to another host',
-        code: `Connect-VIServer -Server 'vcenter.lab.local' -User 'admin' -Password $pwd
-Move-VM -VM 'VM-APP01' -Destination 'esxi-node02.lab.local' `
+        code: `Connect-VIServer -Server 'vcenter.corp.local' -User 'admin' -Password $pwd
+Move-VM -VM 'VM-APP01' -Destination 'esxi-node02.corp.local' `
           + `-Datastore 'ds-vm-prod' -VMotionPriority High`,
       },
       {

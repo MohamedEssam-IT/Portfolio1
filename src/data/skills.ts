@@ -5,16 +5,17 @@ import {
   FaNetworkWired,
   FaPowerOff,
   FaServer,
-  FaCloud,
+  FaDatabase,
+  FaGitAlt,
 } from 'react-icons/fa';
 import { SiCisco, SiVmware } from 'react-icons/si';
-import { TbCloud, TbTerminal2 } from 'react-icons/tb';
+import { TbCloud, TbTerminal2, TbShoppingCart } from 'react-icons/tb';
 import { PiHardDrivesBold, PiFoldersBold } from 'react-icons/pi';
 
 export type Skill = {
   name: string;
   icon: IconType;
-  category: 'Cloud' | 'Infrastructure' | 'Networking' | 'Identity' | 'Automation';
+  category: 'Cloud' | 'Infrastructure' | 'Networking' | 'Identity' | 'Automation' | 'Tools';
   blurb: string;
 };
 
@@ -38,7 +39,7 @@ export const skills: Skill[] = [
     blurb: 'AD DS, OU design, GPO, delegated administration, trust topology.',
   },
   {
-    name: 'VMware ESXI',
+    name: 'VMware ESXi',
     icon: SiVmware,
     category: 'Infrastructure',
     blurb: 'ESXi, vCenter, vMotion, snapshots, resource pools.',
@@ -48,6 +49,18 @@ export const skills: Skill[] = [
     icon: PiHardDrivesBold,
     category: 'Infrastructure',
     blurb: 'Cluster setup, live migration, virtual switches, checkpoints.',
+  },
+  {
+    name: 'SQL Server',
+    icon: FaDatabase,
+    category: 'Infrastructure',
+    blurb: 'Database troubleshooting, backups, and support for ERP & POS applications.',
+  },
+  {
+    name: 'Odoo ERP & POS',
+    icon: TbShoppingCart,
+    category: 'Infrastructure',
+    blurb: 'Multi-branch POS administration, user access permissions, and incident resolution.',
   },
   {
     name: 'Backup & Restore',
@@ -68,10 +81,10 @@ export const skills: Skill[] = [
     blurb: 'VLANs/trunk config, ACLs, static & dynamic routing.',
   },
   {
-    name: 'Firewall',
+    name: 'MikroTik & Sophos',
     icon: FaNetworkWired,
     category: 'Networking',
-    blurb: 'RouterOS, firewall, queues, VPN tunnels, bridge configuration.',
+    blurb: 'RouterOS, firewall rules, queues, site-to-site VPN tunnels, multi-branch security.',
   },
   {
     name: 'PowerShell',
@@ -103,17 +116,22 @@ export const skills: Skill[] = [
     category: 'Cloud',
     blurb: 'IaaS/PaaS operations, cost control, monitoring, security baseline.',
   },
- {
-    name: 'Ai Tools',
+  {
+    name: 'Git & GitHub Pages',
+    icon: FaGitAlt,
+    category: 'Tools',
+    blurb: 'Version control, static site deployment, Namecheap custom domain & DNS setup.',
+  },
+  {
+    name: 'AI Productivity Tools',
     icon: FaServer,
     category: 'Tools',
-    blurb: 'ChatGPT, Microsoft Copilot, GitHub Copilot, Perplexity AI, Claude AI,Google Gemini.',
+    blurb: 'ChatGPT, Microsoft Copilot, GitHub Copilot, Claude AI, Google Gemini.',
   },
- {
+  {
     name: 'RDP Tools',
     icon: FaServer,
     category: 'Tools',
-    blurb: 'RDP, Team Viewer, AnyDesk, Rustdesk, Chrome Remote Desktop.',
+    blurb: 'RDP, TeamViewer, AnyDesk, RustDesk, Chrome Remote Desktop.',
   },
-
 ];
