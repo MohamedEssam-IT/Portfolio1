@@ -2,7 +2,7 @@ export const profile = {
   name: 'Mohamed Essam',
   role: 'IT Infrastructure & Systems Engineer',
 
-  tagline: 'IT Support Infrastructure | System Administrator | Network & Systems Operations | Cloud & ERP Admin',
+  tagline: 'IT Support Infrastructure | Cloud & System Administrator | Network & Systems Operations | ERP Admin',
 
   description:
     '5+ years of experience in IT Support, Windows Server, Microsoft 365, Azure (AZ-104), Cisco (CCNA), Networking, and Odoo ERP/POS Administration.',
