@@ -24,13 +24,13 @@ export const skills: Skill[] = [
     name: 'Windows Server',
     icon: FaWindows,
     category: 'Infrastructure',
-    blurb: 'Administration, GPO, FS, IIS, roles & features across 2016–2025.',
+    blurb: 'Administration, GPO, Failover Clustering, FS, IIS, roles & features across 2016–2025.',
   },
   {
     name: 'Microsoft 365',
     icon: FaMicrosoft,
     category: 'Identity',
-    blurb: 'Exchange Online, SharePoint, Teams, Entra ID, MDM/Intune.',
+    blurb: 'Exchange Online, SharePoint, Power Automate, Teams, Entra ID, MDM/Intune.',
   },
   {
     name: 'Active Directory',
@@ -57,7 +57,7 @@ export const skills: Skill[] = [
     blurb: 'Database troubleshooting, backups, and support for ERP & POS applications.',
   },
   {
-    name: 'Odoo ERP & POS',
+    name: 'Odoo & SMACC ERP/POS',
     icon: TbShoppingCart,
     category: 'Infrastructure',
     blurb: 'Multi-branch POS administration, user access permissions, and incident resolution.',
@@ -66,7 +66,13 @@ export const skills: Skill[] = [
     name: 'Backup & Restore',
     icon: PiHardDrivesBold,
     category: 'Infrastructure',
-    blurb: '3-2-1 strategy, Azure Backup, Veeam-style DR, bare-metal recovery.',
+    blurb: '3-2-1 strategy, Azure Backup, Veeam Backup & Replication, cloning tools, recovery procedures.',
+  },
+  {
+    name: 'PRTG & Zabbix',
+    icon: FaNetworkWired,
+    category: 'Infrastructure',
+    blurb: 'Server, network, and service availability monitoring, alert tracking, and incident escalation.',
   },
   {
     name: 'Networking',
@@ -93,6 +99,12 @@ export const skills: Skill[] = [
     blurb: 'Automation scripts, AD/Exchange/Office 365 bulk operations.',
   },
   {
+    name: 'Python & Automation',
+    icon: TbTerminal2,
+    category: 'Automation',
+    blurb: 'Python scripting and workflow automation supporting daily IT operations.',
+  },
+  {
     name: 'Azure Virtual Machines',
     icon: TbCloud,
     category: 'Cloud',
@@ -115,6 +127,18 @@ export const skills: Skill[] = [
     icon: FaServer,
     category: 'Cloud',
     blurb: 'IaaS/PaaS operations, cost control, monitoring, security baseline.',
+  },
+  {
+    name: 'Splunk (Log Checks)',
+    icon: FaServer,
+    category: 'Tools',
+    blurb: 'Executing predefined search queries to inspect system logs, review outputs, and report anomalies.',
+  },
+  {
+    name: 'Oracle Siebel CRM',
+    icon: FaDatabase,
+    category: 'Tools',
+    blurb: 'Day-to-day employee user support, routine incident handling, and escalation for complex cases.',
   },
   {
     name: 'Git & GitHub Pages',
